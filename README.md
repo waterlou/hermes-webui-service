@@ -18,6 +18,32 @@ This service is one piece of the Hermes ecosystem on macOS:
 
 - **[Hermes Swift Mac](https://github.com/hermes-webui/hermes-swift-mac)** — A native macOS desktop app (Swift + WKWebView, no Electron) that wraps Hermes WebUI in its own window. Supports SSH tunnel mode for connecting to remote servers and local mode for `localhost`. This service provides the backend that the Mac app connects to.
 
+## Requirements
+
+- macOS
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) installed with a Python venv at `~/.hermes/hermes-agent/venv/`
+- [Hermes WebUI](https://github.com/nesquena/hermes-webui) cloned to one of:
+  - `~/.hermes/hermes-webui` (default)
+  - `~/hermes-webui`
+  - `~/hermes-webui-public` (as used by [Hermes Swift Mac](https://github.com/hermes-webui/hermes-swift-mac) setup guide)
+  - or set `HERMES_WEBUI_DIR` to any path
+- Node.js on `PATH` (optional, for frontend assets)
+
+## Usage
+
+```bash
+~/.hermes/hermes-webui-service/hermes-webui-service.sh install
+~/.hermes/hermes-webui-service/hermes-webui-service.sh status
+~/.hermes/hermes-webui-service/hermes-webui-service.sh uninstall
+```
+
+| Command     | Description                                |
+|-------------|--------------------------------------------|
+| `install`   | Create and load the launchd service        |
+| `uninstall` | Unload and remove the service plist        |
+| `status`    | Show whether the service is loaded         |
+| `help`      | Print usage information                    |
+
 ## Fresh Install (from scratch)
 
 Set up everything — Hermes Agent, the Gateway, Hermes WebUI, the launchd service, and the Mac app — in one go:
@@ -50,33 +76,6 @@ hermes gateway setup
 ```
 
 After step 5, the WebUI is available at `http://localhost:8787`. Open it in a browser to complete the first-run onboarding wizard if needed. After that, the Mac app connects automatically.
-
-## Requirements
-
-- macOS
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) installed with a Python venv at `~/.hermes/hermes-agent/venv/`
-- [Hermes WebUI](https://github.com/nesquena/hermes-webui) cloned to one of:
-  - `~/.hermes/hermes-webui` (default)
-  - `~/hermes-webui`
-  - `~/hermes-webui-public` (as used by [Hermes Swift Mac](https://github.com/hermes-webui/hermes-swift-mac) setup guide)
-  - or set `HERMES_WEBUI_DIR` to any path
-- This repo cloned to `~/.hermes/hermes-webui-service`
-- Node.js on `PATH` (optional, for frontend assets)
-
-## Usage
-
-```bash
-~/.hermes/hermes-webui-service/hermes-webui-service.sh install
-~/.hermes/hermes-webui-service/hermes-webui-service.sh status
-~/.hermes/hermes-webui-service/hermes-webui-service.sh uninstall
-```
-
-| Command     | Description                                |
-|-------------|--------------------------------------------|
-| `install`   | Create and load the launchd service        |
-| `uninstall` | Unload and remove the service plist        |
-| `status`    | Show whether the service is loaded         |
-| `help`      | Print usage information                    |
 
 ## Configuration
 
