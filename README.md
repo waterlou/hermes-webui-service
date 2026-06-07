@@ -33,11 +33,12 @@ hermes setup
 hermes gateway install
 hermes gateway start
 
-# 4. Clone Hermes WebUI
+# 4. Clone Hermes WebUI and this service repo
 git clone https://github.com/nesquena/hermes-webui.git ~/.hermes/hermes-webui
+git clone https://github.com/waterlou/hermes-webui-service.git ~/.hermes/hermes-webui-service
 
 # 5. Install and start the WebUI launchd service
-./hermes-webui-service.sh install
+~/.hermes/hermes-webui-service/hermes-webui-service.sh install
 
 # 6. (Optional) Configure messaging platforms interactively
 hermes gateway setup
@@ -59,14 +60,15 @@ After step 5, the WebUI is available at `http://localhost:8787`. Open it in a br
   - `~/hermes-webui`
   - `~/hermes-webui-public` (as used by [Hermes Swift Mac](https://github.com/hermes-webui/hermes-swift-mac) setup guide)
   - or set `HERMES_WEBUI_DIR` to any path
+- This repo cloned to `~/.hermes/hermes-webui-service`
 - Node.js on `PATH` (optional, for frontend assets)
 
 ## Usage
 
 ```bash
-./hermes-webui-service.sh install
-./hermes-webui-service.sh status
-./hermes-webui-service.sh uninstall
+~/.hermes/hermes-webui-service/hermes-webui-service.sh install
+~/.hermes/hermes-webui-service/hermes-webui-service.sh status
+~/.hermes/hermes-webui-service/hermes-webui-service.sh uninstall
 ```
 
 | Command     | Description                                |
@@ -86,7 +88,7 @@ After step 5, the WebUI is available at `http://localhost:8787`. Open it in a br
 | `HERMES_WEBUI_PORT` | `8787`           | Bind port                            |
 
 ```bash
-HERMES_WEBUI_PORT=9000 HERMES_WEBUI_DIR=/path/to/hermes-webui ./hermes-webui-service.sh install
+HERMES_WEBUI_PORT=9000 HERMES_WEBUI_DIR=/path/to/hermes-webui ~/.hermes/hermes-webui-service/hermes-webui-service.sh install
 ```
 
 ## Logs
